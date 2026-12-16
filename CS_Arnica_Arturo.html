@@ -1,4 +1,3 @@
-    let projectVideoObserver;
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1399,6 +1398,7 @@
     const allTags = [...new Set(projects.flatMap((project) => project.tags))].sort();
     allTags.forEach((tag) => tagFilter.add(new Option(tag, tag)));
     // Rebuild visible project cards from the current search and selected tag.
+    let projectVideoObserver;
     function renderProjects() {
       const query = document.querySelector("#project-search").value.trim().toLowerCase();
       const tag = tagFilter.value;
