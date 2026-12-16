@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Arnica N. Arturo — 4th-year Computer Science student specializing in Data Science at the University of Perpetual Help System DALTA, Las Piñas Campus.">
+  <title>Arnica N. Arturo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c1: oklch(0.65 0.25 263);
+      --c2: oklch(0.60 0.27 272);
+      --c3: oklch(0.55 0.30 288);
+      --c4: oklch(0.55 0.33 306);
+      --ink: oklch(0.27 0.045 276);
+      --ink-soft: oklch(0.40 0.035 274);
+      --paper-0: oklch(0.995 0.004 270);
+      --paper-1: oklch(0.955 0.016 276);
+      --dock-block: 4.15rem;
+      --dur: 0.86s;
+      --ease: cubic-bezier(0.77, 0, 0.18, 1);
+      --card-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --safe-top: max(0.75rem, env(safe-area-inset-top));
+      --safe-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: oklch(0.94 0.02 280);
+      color: var(--ink);
+      font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+      font-weight: 400;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+    }
+
+    button { font: inherit; }
+
+    ::selection {
+      background: oklch(0.62 0.18 285 / 0.28);
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
+      overflow: hidden;
+      perspective: 1800px;
+      perspective-origin: 50% 30%;
+      background: oklch(0.40 0.08 285);
+    }
+
+    .card {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      transform: translate3d(0, 112%, 0) rotateX(15deg) scale(0.975);
+      transform-origin: 50% 0%;
+      transition: transform var(--dur) var(--card-ease);
+      z-index: 4;
+      pointer-events: none;
+      box-shadow: 0 -36px 70px oklch(0.28 0.08 285 / 0.28);
+    }
+
+    .card.is-current {
+      transform: none;
+      z-index: 6;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .card.is-under {
+      transform: none;
+      z-index: 3;
+      visibility: visible;
+    }
+
+    .card.is-ahead {
+      z-index: 8;
+      visibility: visible;
+    }
+
+    .card.is-buried,
+    .card.is-skip {
+      visibility: hidden;
+      transform: translate3d(0, 112%, 0);
+      z-index: 1;
+      transition: none;
+    }
+
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .cursor-gel {
+      position: absolute;
+      z-index: 2;
+      left: var(--gel-x, 50%);
+      top: var(--gel-y, 50%);
+      width: clamp(14rem, 34vw, 30rem);
+      aspect-ratio: 1;
+      border-radius: 45% 55% 61% 39% / 44% 42% 58% 56%;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.82) rotate(-12deg);
+      filter: blur(1px);
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), top 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1), border-radius 1.8s cubic-bezier(0.45, 0, 0.55, 1);
+      background: radial-gradient(ellipse at 36% 30%, rgb(255 255 255 / 52%), rgb(255 255 255 / 19%) 42%, transparent 72%);
+      box-shadow: inset 0 0 2.5rem rgb(255 255 255 / 22%);
+      backdrop-filter: blur(3px);
+    }
+    .card-paper .cursor-gel { background: radial-gradient(ellipse at 36% 30%, rgb(232 139 171 / 62%), rgb(239 170 193 / 36%) 43%, rgb(246 207 220 / 18%) 65%, transparent 78%); box-shadow: inset 0 0 3rem rgb(224 126 163 / 25%), 0 0 2rem rgb(224 126 163 / 12%); }
+    .card-jewel .cursor-gel { background: radial-gradient(ellipse at 36% 30%, rgb(255 255 255 / 58%), rgb(255 255 255 / 24%) 45%, transparent 72%); }
+    .card-milk .cursor-gel,
+    .card-jewel .cursor-gel {
+      background: radial-gradient(ellipse at 36% 30%, rgb(255 255 255 / 92%), rgb(255 255 255 / 62%) 36%, rgb(255 255 255 / 28%) 58%, transparent 78%);
+      box-shadow: inset 0 0 3.5rem rgb(255 255 255 / 72%), 0 0 2.5rem rgb(255 255 255 / 48%);
+      filter: blur(0.5px);
+    }
+    .gel-trail {
+      position: absolute;
+      z-index: 1;
+      width: var(--trail-size, 5rem);
+      height: calc(var(--trail-size, 5rem) * 0.68);
+      left: var(--trail-x, 50%);
+      top: var(--trail-y, 50%);
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(var(--trail-angle, 0deg)) scale(0.45);
+      background: radial-gradient(ellipse, rgb(255 255 255 / 34%), rgb(255 255 255 / 10%) 55%, transparent 76%);
+      filter: blur(5px);
+      transition: opacity 0.8s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .card-paper .gel-trail { background: radial-gradient(ellipse, rgb(229 137 169 / 40%), rgb(235 163 188 / 19%) 55%, transparent 78%); }
+    .card.gel-active .gel-trail { opacity: 0.78; transform: translate(-50%, -50%) rotate(var(--trail-angle, 0deg)) scale(1); }
+    .card.gel-active .cursor-gel { opacity: 0.96; transform: translate(-50%, -50%) scale(1) rotate(0); }
+    .card.gel-active .cursor-gel { border-radius: 58% 42% 44% 56% / 42% 58% 42% 58%; }
+    .card-paper.gel-active .cursor-gel { animation: gel-undulate 5.5s ease-in-out infinite alternate; }
+    @keyframes gel-undulate {
+      0% { border-radius: 58% 42% 44% 56% / 42% 58% 42% 58%; transform: translate(-50%, -50%) scale(1) rotate(-5deg); }
+      50% { border-radius: 43% 57% 57% 43% / 57% 42% 58% 43%; transform: translate(-50%, -50%) scale(1.08, 0.94) rotate(4deg); }
+      100% { border-radius: 54% 46% 39% 61% / 47% 59% 41% 53%; transform: translate(-50%, -50%) scale(0.95, 1.07) rotate(-2deg); }
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-gel { display: none; } }
+
+    .card-scroll {
+      position: relative;
+      z-index: 4;
+      height: 100%;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: oklch(0.62 0.08 285 / 0.4) transparent;
+    }
+
+    .flow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      background: linear-gradient(90deg,
+        var(--c1) 0%,
+        oklch(0.78 0.14 268) 6%,
+        var(--c2) 14%,
+        var(--c3) 30%,
+        var(--c4) 42%,
+        oklch(0.74 0.16 312) 48%,
+        var(--c1) 50%,
+        oklch(0.78 0.14 268) 56%,
+        var(--c2) 64%,
+        var(--c3) 80%,
+        var(--c4) 92%,
+        oklch(0.74 0.16 312) 98%,
+        var(--c1) 100%);
+      animation: flow 2.6s linear infinite;
+    }
+
+    .flow.slow { animation-duration: 16s; }
+
+    @keyframes flow {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .gloss {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(70% 2.4rem at 50% 118%, oklch(0.99 0.025 260 / 0.9) 0%, oklch(0.99 0.025 260 / 0) 62%),
+        linear-gradient(to bottom, oklch(1 0 0 / 0.42), oklch(1 0 0 / 0) 34%, oklch(1 0 0 / 0.14) 100%);
+      box-shadow:
+        inset 0.2rem 0.2rem 0.45rem oklch(1 0 0 / 0.28),
+        inset -0.15rem -0.25rem 0.5rem oklch(0.32 0.1 285 / 0.28);
+    }
+
+    /* Introduction — milky gel */
+    .card-milk { background: oklch(0.93 0.03 285); }
+
+    .milk-frost {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg,
+          oklch(0.99 0.008 275 / 0.92) 0%,
+          oklch(0.975 0.014 280 / 0.84) 46%,
+          oklch(0.94 0.035 292 / 0.5) 80%,
+          oklch(0.9 0.05 300 / 0.22) 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+    }
+
+    .orb-a {
+      width: min(48vw, 540px);
+      height: min(48vw, 540px);
+      top: -12%;
+      right: -8%;
+      background: oklch(0.72 0.16 292 / 0.85);
+      animation: drift-a 16s ease-in-out infinite alternate;
+    }
+
+    .orb-b {
+      width: min(56vw, 620px);
+      height: min(40vw, 460px);
+      left: -12%;
+      bottom: 0;
+      background: oklch(0.68 0.18 264 / 0.75);
+      animation: drift-b 18s ease-in-out infinite alternate;
+    }
+
+    .orb-c {
+      width: min(28vw, 280px);
+      height: min(28vw, 280px);
+      left: 42%;
+      bottom: 18%;
+      background: oklch(0.7 0.2 310 / 0.55);
+      animation: drift-a 12s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift-a { to { transform: translate(-28px, 34px) scale(1.06); } }
+    @keyframes drift-b { to { transform: translate(36px, -24px) scale(1.04); } }
+
+    .milk-shine {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 4%;
+      height: 34%;
+      background: radial-gradient(52% 80% at 50% 100%, oklch(0.99 0.02 280 / 0.85), oklch(0.99 0.02 280 / 0) 72%);
+      filter: blur(6px);
+    }
+
+    .intro-gel {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      background: var(--c3);
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path var(--dur) var(--ease);
+      box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35);
+    }
+
+    body[data-dock="top"] .intro-gel { clip-path: inset(0% 0 0 0); }
+
+    .intro-scroll {
+      display: flex;
+      flex-direction: column;
+      padding:
+        max(1.25rem, env(safe-area-inset-top))
+        clamp(1.15rem, 4.5vw, 2.5rem)
+        calc(var(--safe-bottom) + var(--dock-block) + 1.5rem);
+    }
+
+    .intro-copy {
+      width: min(46rem, 100%);
+      margin-block: auto;
+      margin-inline: auto;
+      text-align: center;
+      transition: opacity 0.32s ease, transform 0.55s var(--ease);
+    }
+
+    body[data-dock="top"] .intro-copy {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+
+    .intro-copy > * {
+      animation: settle 0.9s var(--card-ease) both;
+    }
+
+    .intro-copy > *:nth-child(1) { animation-delay: 0.05s; }
+    .intro-copy > *:nth-child(2) { animation-delay: 0.14s; }
+    .intro-copy > *:nth-child(3) { animation-delay: 0.24s; }
+    .intro-copy > *:nth-child(4) { animation-delay: 0.34s; }
+
+    h1, h2 {
+      font-family: "Instrument Serif", "Iowan Old Style", Palatino, Georgia, serif;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 8.4vw, 5.35rem);
+      line-height: 0.92;
+      text-wrap: balance;
+      color: oklch(0.24 0.05 278);
+    }
+
+    .rule {
+      width: 4.75rem;
+      height: 0.34rem;
+      margin: 1.15rem auto 1.15rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--c1), var(--c2) 38%, var(--c3) 68%, var(--c4));
+      box-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.65),
+        0 8px 16px oklch(0.52 0.18 290 / 0.35);
+    }
+
+    .degree {
+      margin: 0 auto;
+      max-width: 28rem;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.18rem, 2.4vw, 1.7rem);
+      line-height: 1.32;
+      text-wrap: balance;
+      color: oklch(0.34 0.06 282);
+    }
+
+    .facts {
+      display: grid;
+      gap: 0.7rem;
+      margin: 1.45rem auto 0;
+      max-width: 38rem;
+    }
+
+    .facts p {
+      margin: 0;
+      font-size: clamp(0.96rem, 1.7vw, 1.06rem);
+      line-height: 1.5;
+      text-wrap: balance;
+      color: var(--ink-soft);
+    }
+
+    /* Paper and jewel cards */
+    .card-paper { background: linear-gradient(180deg, var(--paper-0), var(--paper-1)); }
+
+    .paper-sheen {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, oklch(1 0 0 / 0.8), transparent 16%),
+        radial-gradient(80% 36% at 50% 0%, oklch(1 0 0 / 0.75), transparent 60%),
+        linear-gradient(165deg, transparent 55%, oklch(0.86 0.03 285 / 0.28));
+      box-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.95),
+        inset 0 -48px 90px oklch(0.86 0.035 282 / 0.45);
+    }
+
+    .card-jewel { background: var(--c2); color: oklch(0.985 0.01 280); }
+
+    .section-scroll {
+      display: flex;
+      flex-direction: column;
+      padding:
+        calc(var(--safe-top) + var(--dock-block) + 1.15rem)
+        clamp(1.15rem, 4.5vw, 2.75rem)
+        calc(var(--safe-bottom) + 2rem);
+    }
+
+    .card-body {
+      width: min(1080px, 100%);
+      margin-inline: auto;
+      margin-block: auto;
+    }
+
+    .card.is-current .card-body {
+      animation: settle 0.8s var(--card-ease) var(--reveal, 0.12s) both;
+    }
+
+    @keyframes settle {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .kicker {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--c1), var(--c4));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card-jewel .kicker {
+      background: none;
+      color: oklch(0.97 0.02 285 / 0.78);
+    }
+
+    h2 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 0.96;
+      text-wrap: balance;
+      margin-top: 0.35rem;
+    }
+
+    .about-layout {
+      display: grid;
+      gap: clamp(1.25rem, 3vw, 3rem);
+      align-items: end;
+    }
+
+    .prose p {
+      margin: 0;
+      max-width: 68ch;
+      font-size: clamp(1.02rem, 1.45vw, 1.14rem);
+      font-weight: 340;
+      line-height: 1.7;
+      color: oklch(0.34 0.03 274);
+      text-wrap: pretty;
+    }
+
+    .prose p + p { margin-top: 1.05rem; }
+
+    .chips-label { margin: clamp(1.6rem, 4vw, 2.4rem) 0 0.85rem; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, oklch(1 0 0 / 0.72), oklch(0.96 0.02 280 / 0.55));
+      border: 1px solid oklch(0.72 0.08 285 / 0.38);
+      box-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.9),
+        0 8px 16px oklch(0.55 0.08 285 / 0.08);
+      color: oklch(0.36 0.09 285);
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .quiet {
+      margin: 0.85rem auto 0;
+      max-width: 26rem;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2vw, 1.4rem);
+      line-height: 1.4;
+      text-wrap: balance;
+    }
+
+    .card-paper .quiet { color: oklch(0.46 0.03 276); }
+    .card-jewel .quiet { color: oklch(0.97 0.015 285 / 0.86); }
+
+    .empty-wrap { text-align: center; }
+
+    /* Directory */
+    .dock {
+      --gap: 0.28rem;
+      position: fixed;
+      z-index: 40;
+      left: 50%;
+      width: min(860px, calc(100% - 1.2rem));
+      height: var(--dock-block);
+      padding: 5px;
+      border-radius: 999px;
+      top: var(--safe-top);
+      transform: translateX(-50%) translateY(calc(100dvh - var(--dock-block) - var(--safe-top) - var(--safe-bottom)));
+      transition: transform var(--dur) var(--ease);
+      background:
+        linear-gradient(to bottom,
+          oklch(0.99 0.012 270 / 0.72),
+          oklch(0.78 0.05 285 / 0.35) 42%,
+          oklch(0.42 0.08 285 / 0.55));
+      box-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.75),
+        inset 0 -1px 0 oklch(0.32 0.08 285 / 0.4),
+        inset 0 0 0 1px oklch(0.45 0.08 285 / 0.28),
+        0 0.85rem 1.5rem -0.45rem oklch(0.42 0.16 290 / 0.5),
+        0 0.25rem 0.45rem oklch(0.35 0.1 280 / 0.18);
+    }
+
+    body[data-dock="top"] .dock {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dock-gel {
+      position: absolute;
+      inset: 5px;
+      overflow: hidden;
+      border-radius: inherit;
+      background: var(--c2);
+      box-shadow:
+        inset 0.18rem 0.18rem 0.4rem oklch(1 0 0 / 0.28),
+        inset -0.12rem -0.22rem 0.45rem oklch(0.32 0.12 290 / 0.32);
+    }
+
+    .dock-track {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gap);
+      height: 100%;
+    }
+
+    .thumb {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: calc((100% - 3 * var(--gap)) / 4);
+      border-radius: 999px;
+      transform: translateX(calc(var(--i, 0) * (100% + var(--gap))));
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      background:
+        linear-gradient(to bottom, oklch(0.995 0.008 270), oklch(0.93 0.02 282) 48%, oklch(0.985 0.01 270));
+      box-shadow:
+        inset 0 1px 0 oklch(1 0 0 / 0.95),
+        inset 0 -1px 0 oklch(0.84 0.03 285 / 0.55),
+        0 0.45rem 0.85rem oklch(0.3 0.12 285 / 0.28);
+    }
+
+    .dock button {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      padding: 0 0.35rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: white;
+      font-weight: 520;
+      font-size: clamp(0.72rem, 2.4vw, 0.94rem);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      text-shadow: 0 1px 1px oklch(0.28 0.1 285 / 0.45);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dock button[aria-current="page"] {
+      color: oklch(0.32 0.09 285);
+      text-shadow: none;
+    }
+
+    .dock button:hover:not([aria-current="page"]) {
+      background: oklch(1 0 0 / 0.14);
+    }
+
+    .dock button:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+
+    .dock button[aria-current="page"]:focus-visible {
+      outline-color: oklch(0.4 0.12 285);
+    }
+
+    .label-short { display: none; }
+
+    @media (min-width: 880px) {
+      .about-layout {
+        grid-template-columns: minmax(14rem, 0.78fr) minmax(0, 1.35fr);
+        align-items: start;
+      }
+
+      .about-layout header { position: sticky; top: 0.25rem; }
+    }
+
+    @media (max-width: 720px) {
+      .label-full { display: none; }
+      .label-short { display: inline; }
+      .dock { width: calc(100% - 0.85rem); }
+      h1 { font-size: clamp(2.35rem, 12vw, 3.4rem); }
+    }
+
+    @media (max-height: 740px) {
+      h1 { font-size: clamp(2rem, 8vh, 4.2rem); }
+      .degree { font-size: clamp(1.05rem, 3.2vh, 1.45rem); }
+      .facts { margin-top: 0.9rem; }
+      .rule { margin-block: 0.8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .card.is-ahead,
+      .card.is-buried,
+      .card.is-skip {
+        transform: none !important;
+        visibility: hidden !important;
+      }
+
+      .card.is-current,
+      .card.is-under {
+        transform: none !important;
+        visibility: visible !important;
+      }
+    }
+
+    .preload, .preload * {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    /* Shared palette and base surfaces */
+    :root {
+      --c1: #64748b;
+      --c2: #475569;
+      --c3: #334155;
+      --c4: #64748b;
+      --ink: #17212b;
+      --ink-soft: #596574;
+      --paper-0: #fff;
+      --paper-1: #fff;
+    }
+
+    html, body { background: #fff; color: var(--ink); }
+    .stage { background: #fff; }
+    .card { box-shadow: 0 -18px 45px rgb(15 23 42 / 0.08); }
+    .card-milk { background: #f5f4fb; }
+    .milk-frost {
+      background: linear-gradient(145deg, rgb(255 255 255 / 96%) 0%, rgb(250 249 255 / 88%) 64%, rgb(239 238 249 / 70%) 100%);
+    }
+    .orb, .milk-shine { display: block; }
+    .orb-a { background: rgb(188 181 220 / 42%); }
+    .orb-b { background: rgb(181 195 218 / 34%); }
+    .orb-c { background: rgb(203 187 216 / 28%); }
+    .intro-gel {
+      background: linear-gradient(125deg, rgb(221 217 239 / 78%), rgb(226 232 243 / 72%) 55%, rgb(237 224 238 / 78%));
+      backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 72%), inset 0 -1px 0 rgb(134 126 165 / 12%);
+    }
+    .flow {
+      display: block;
+      background: linear-gradient(90deg,
+        rgb(207 201 230 / 56%) 0%, rgb(236 232 246 / 62%) 14%,
+        rgb(203 211 231 / 55%) 30%, rgb(232 218 237 / 58%) 46%,
+        rgb(207 201 230 / 56%) 50%, rgb(236 232 246 / 62%) 64%,
+        rgb(203 211 231 / 55%) 80%, rgb(232 218 237 / 58%) 96%,
+        rgb(207 201 230 / 56%) 100%);
+      animation-duration: 18s;
+    }
+    .gloss {
+      display: block;
+      background: linear-gradient(to bottom, rgb(255 255 255 / 42%), transparent 45%, rgb(255 255 255 / 14%));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 58%), inset 0 -1px 0 rgb(128 120 158 / 10%);
+    }
+    .milk-shine {
+      background: radial-gradient(52% 80% at 50% 100%, rgb(255 255 255 / 75%), transparent 72%);
+    }
+    .rule { height: 2px; background: linear-gradient(90deg, #c5bfdc, #d9d4e7, #c7d0e1); box-shadow: 0 3px 12px rgb(143 135 174 / 16%); }
+    .degree { color: #475569; }
+    .paper-sheen {
+      background: linear-gradient(180deg, #fff, #fff);
+      box-shadow: inset 0 1px 0 #f1f5f9;
+    }
+    .card-jewel { background: linear-gradient(135deg, #e9e7f2, #e8edf4 55%, #f0e9f1); color: var(--ink); }
+    .card-jewel .kicker { color: #647084; }
+    .card-jewel .quiet { color: #596574; }
+    .kicker {
+      background: none;
+      color: #64748b;
+      -webkit-text-fill-color: currentColor;
+    }
+    .chips li {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      box-shadow: none;
+      color: #475569;
+    }
+    .dock {
+      padding: 4px;
+      background: linear-gradient(145deg, rgb(255 255 255 / 86%), rgb(239 239 247 / 76%));
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 28px rgb(15 23 42 / 0.09);
+      backdrop-filter: blur(14px);
+    }
+    .dock-gel {
+      background: linear-gradient(120deg, rgb(221 217 239 / 82%), rgb(226 232 243 / 78%) 55%, rgb(237 224 238 / 82%));
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 78%), inset 0 -1px 0 rgb(134 126 165 / 12%);
+      backdrop-filter: blur(14px);
+    }
+    .thumb {
+      background: linear-gradient(135deg, #e4e0f1, #e1e8f2 55%, #eee2ef);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 85%), 0 2px 8px rgb(71 85 105 / 10%);
+    }
+    .dock button { color: #64748b; text-shadow: none; }
+    .dock button[aria-current="page"] { color: #17212b; }
+    .dock button:focus-visible { outline-color: #64748b; }
+    .dock button[aria-current="page"]:focus-visible { outline-color: #334155; }
+
+    /* Section-specific glass backgrounds and navigation colors */
+    .card-milk, .card-jewel {
+      background: linear-gradient(135deg, #e8e5f3, #e5ebf4 55%, #eee5f0);
+    }
+    .milk-frost {
+      background: linear-gradient(145deg, rgb(236 233 246 / 84%), rgb(231 235 245 / 76%) 64%, rgb(235 226 240 / 68%));
+    }
+    .dock { background: #fff; }
+    .dock-gel { background: linear-gradient(120deg, #f1d7e2, #eadce9 55%, #f3dce4); }
+    .dock:has(button[aria-current="page"][data-index="0"]) .dock-gel,
+    .dock:has(button[aria-current="page"][data-index="2"]) .dock-gel { background: transparent; }
+    .dock:has(button[aria-current="page"][data-index="0"]) .thumb,
+    .dock:has(button[aria-current="page"][data-index="2"]) .thumb {
+      background: linear-gradient(145deg, #e8e5f3, #e5ebf4 55%, #eee5f0);
+      border: 1px solid #e1deed;
+      box-shadow: inset 0 1px 0 #fff, 0 3px 10px rgb(65 67 91 / 9%);
+    }
+    .dock:has(button[aria-current="page"][data-index="1"]),
+    .dock:has(button[aria-current="page"][data-index="3"]) {
+      background: linear-gradient(145deg, #f1d7e2, #eadce9 55%, #f3dce4);
+    }
+    .dock:has(button[aria-current="page"][data-index="1"]) .thumb,
+    .dock:has(button[aria-current="page"][data-index="3"]) .thumb {
+      background: #fff;
+      border: 1px solid rgb(255 255 255 / 85%);
+      box-shadow: 0 3px 10px rgb(65 67 91 / 12%);
+    }
+    .dock .thumb {
+      background: #fff !important;
+      border: 1px solid rgb(255 255 255 / 90%);
+      box-shadow: 0 3px 10px rgb(65 67 91 / 12%);
+    }
+
+    /* Introduction and CV backgrounds */
+    #introduction.card-milk {
+      background: linear-gradient(135deg, #e9e5f3 0%, #e4eaf3 52%, #efe5ef 100%);
+    }
+    #introduction .milk-frost {
+      background: linear-gradient(145deg, rgb(255 255 255 / 62%), rgb(242 240 250 / 46%) 58%, rgb(229 229 242 / 38%));
+    }
+    #introduction .intro-gel {
+      background: linear-gradient(125deg, rgb(203 196 226 / 76%), rgb(205 216 233 / 75%) 55%, rgb(224 204 226 / 76%));
+    }
+    #cv.card-jewel {
+      background: linear-gradient(135deg, #e4e0f0 0%, #dfe7f1 52%, #eee0ed 100%);
+    }
+    body[data-section="introduction"] .dock-gel,
+    body[data-section="cv"] .dock-gel {
+      background: linear-gradient(135deg, rgb(199 192 222 / 82%), rgb(198 211 230 / 82%) 55%, rgb(220 199 224 / 84%));
+    }
+    body[data-section="introduction"] .thumb,
+    body[data-section="cv"] .thumb {
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 95%), 0 2px 8px rgb(71 85 105 / 12%);
+    }
+    /* About and Portfolio paper backgrounds */
+    #about.card-paper, #portfolio.card-paper { background: #fff; }
+    #about .paper-sheen, #portfolio .paper-sheen {
+      background: linear-gradient(180deg, #fff, #fff);
+    }
+
+    .about-layout { align-items: start; }
+    .about-portrait {
+      margin: 0;
+      width: min(100%, 18rem);
+      justify-self: center;
+    }
+    .about-portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 24%;
+      border-radius: 0.75rem;
+      border: 1px solid #e2e8f0;
+    }
+    .about-portrait figcaption {
+      margin-top: 0.65rem;
+      color: #64748b;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    /* About profile dashboard and responsive cards */
+    #about .card-body { width: min(1120px, 100%); }
+    .about-heading { margin-bottom: 1.35rem; }
+    .about-heading h2 { margin-top: 0.35rem; }
+    .about-subtitle { margin: 0.55rem 0 0; color: #647084; font-size: 0.96rem; }
+    .about-dashboard { display: grid; grid-template-columns: minmax(13rem, 0.75fr) minmax(0, 2fr); gap: 1rem; align-items: stretch; }
+    .profile-panel, .about-panel, .practice-panel {
+      border: 1px solid #e6e8ef;
+      border-radius: 1rem;
+      background: linear-gradient(145deg, #fff, #fafbfc);
+      box-shadow: 0 10px 28px rgb(31 41 55 / 4%);
+    }
+    .profile-panel { padding: 1rem; }
+    .about-portrait { width: 100%; }
+    .about-portrait img { aspect-ratio: auto; height: auto; object-fit: contain; border-radius: 0.75rem; object-position: center; }
+    .about-portrait figcaption { text-align: left; padding-left: 0.15rem; font-weight: 600; color: #334155; }
+    .profile-meta { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; color: #475569; font-size: 0.83rem; line-height: 1.4; }
+    .status-dot { flex: 0 0 0.5rem; height: 0.5rem; border-radius: 50%; background: #91a89a; box-shadow: 0 0 0 3px #edf3ee; }
+    .profile-school { display: block; margin: 0.7rem 0 0; padding-top: 0.7rem; border-top: 1px solid #edf0f3; color: #7b8491; font-size: 0.78rem; line-height: 1.5; text-decoration: none; }
+    .affiliations { margin-top: 0.8rem; padding-top: 0.75rem; border-top: 1px solid #edf0f3; }
+    .affiliations-label, .contact-label { margin: 0 0 0.55rem; color: #9b7585; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
+    .affiliation-logos { display: flex; align-items: center; gap: 0.55rem; }
+    .affiliation-logos a { display: grid; place-items: center; width: 3.2rem; height: 3.6rem; overflow: visible; border: 1px solid #eee5e9; border-radius: 0.65rem; background: #fff; }
+    .affiliation-logos img { display: block; width: 94%; height: 94%; object-fit: contain; }
+    .affiliation-logos a:first-child { width: 3.2rem; height: 3.6rem; }
+    .affiliation-logos a:first-child img { width: 94%; height: 94%; object-fit: contain; }
+    .contact-panel, .details-panel { margin-top: 1rem; padding: 1rem 1.15rem; border: 1px solid #e9e8ef; border-radius: 1.05rem; background: rgb(255 255 255 / 88%); box-shadow: 0 12px 32px rgb(37 43 59 / 5%); }
+    .contact-grid, .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .contact-item, .detail-item { min-width: 0; padding: 0.6rem 0.7rem; border-radius: 0.65rem; background: #faf7f8; }
+    .contact-item span, .detail-item span { display: block; margin-bottom: 0.2rem; color: #9a8390; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .contact-item a, .detail-item strong { color: #536071; font-size: 0.78rem; font-weight: 500; overflow-wrap: anywhere; text-decoration: none; }
+    .detail-item strong { display: block; white-space: nowrap; color: #536071; }
+    .detail-item strong .age-number { display: inline; margin: 0; color: inherit; font-size: inherit; letter-spacing: normal; text-transform: none; }
+    .contact-item a:hover { color: #bd6f8c; text-decoration: underline; }
+    .details-heading { margin: 1rem 0 0.6rem; color: #9b7585; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
+    .details-heading:first-child { margin-top: 0; }
+    .about-main { display: grid; gap: 1rem; }
+    .about-panel { padding: clamp(1rem, 2.2vw, 1.45rem); }
+    .panel-heading { display: flex; align-items: flex-start; gap: 0.85rem; }
+    .panel-number { display: grid; place-items: center; width: 2rem; height: 2rem; flex: 0 0 2rem; border: 1px solid #e4e5ee; border-radius: 0.65rem; background: #f6f6fa; color: #73738d; font-size: 0.75rem; }
+    .panel-label { margin: 0 0 0.22rem; color: #818899; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; }
+    .panel-heading h3 { margin: 0; color: #263244; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(1.3rem, 2.2vw, 1.65rem); font-weight: 400; line-height: 1.1; }
+    .panel-intro { margin: 0.8rem 0; color: #667181; font-size: 0.88rem; line-height: 1.5; }
+    .role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
+    .role-grid > div { display: grid; gap: 0.28rem; padding: 0.7rem; border-radius: 0.7rem; background: #f7f8fa; }
+    .mini-icon { color: #8a8ba3; font-size: 0.63rem; letter-spacing: 0.08em; }
+    .role-grid strong { color: #344154; font-size: 0.8rem; }
+    .role-grid small { color: #7a8492; font-size: 0.69rem; line-height: 1.35; }
+    .leadership-role { margin: 0.8rem 0 0; color: #39465a; font-size: 0.9rem; font-weight: 600; }
+    .leadership-role span { display: block; margin-top: 0.18rem; color: #798391; font-size: 0.77rem; font-weight: 400; }
+    .secondary-role { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid #edf0f3; }
+    .leadership-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
+    .leadership-tags li { padding: 0.34rem 0.58rem; border: 1px solid #e8e9ef; border-radius: 999px; color: #687486; font-size: 0.68rem; }
+    .practice-panel { margin-top: 1rem; padding: 0.9rem 1.1rem; }
+    .practice-heading { display: flex; align-items: flex-start; justify-content: flex-start; gap: 0.85rem; margin-bottom: 0.7rem; }
+    .practice-heading .panel-number { display: grid; place-items: center; width: 2rem; height: 2rem; flex: 0 0 2rem; border: 1px solid #f0dce5; border-radius: 0.65rem; background: #fcf3f7; color: #b47791; font-size: 0.75rem; }
+    .practice-heading-copy { display: grid; gap: 0.16rem; }
+    .practice-heading .kicker { margin: 0; color: #bd6f8c; font-size: 0.7rem; letter-spacing: 0.13em; }
+    .practice-heading > span { color: #536071; font-size: 0.67rem; font-weight: 600; letter-spacing: 0.12em; }
+    .practice-panel .chips { gap: 0.4rem; }
+    .practice-panel .chips li { padding: 0.38rem 0.68rem; font-size: 0.75rem; }
+
+    /* About profile finishing details */
+    #about .section-scroll { background: transparent; }
+    .about-heading { position: relative; padding-bottom: 1rem; border-bottom: 1px solid #ececf1; }
+    .about-heading::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 3.25rem; height: 2px; background: linear-gradient(90deg, #d99ab4, #efc7d6); }
+    .about-heading .about-logo { display: none; }
+    .leadership-panel { padding-right: clamp(1rem, 2.2vw, 1.45rem); }
+    .about-heading .kicker { color: #ba6c8d; }
+    #about { --section-accent: #cb7e9d; }
+    .about-heading h2 { letter-spacing: -0.045em; }
+    .print-button { position: absolute; top: 0.1rem; right: 0; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.58rem 0.8rem; border: 1px solid #f0dce5; border-radius: 0.7rem; background: rgb(255 255 255 / 82%); color: #a55f7b; font: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .print-button svg { width: 1rem; height: 1rem; }
+    .print-date { display: none; }
+    .about-subtitle { color: #7a8290; font-size: 0.9rem; letter-spacing: 0.01em; }
+    .profile-panel, .about-panel, .practice-panel {
+      border-color: #e9e8ef;
+      border-radius: 1.05rem;
+      background: rgb(255 255 255 / 88%);
+      box-shadow: 0 12px 32px rgb(37 43 59 / 5%), inset 0 1px 0 rgb(255 255 255 / 95%);
+    }
+    .profile-panel { padding: 0.85rem; }
+    .about-portrait { position: relative; overflow: hidden; border-radius: 0.78rem; background: #eeedf4; }
+    .about-portrait img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: inherit; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .about-portrait:hover img { transform: scale(1.025); }
+    .profile-meta { color: #566476; font-weight: 500; }
+    .status-dot { background: #8da697; box-shadow: 0 0 0 4px #eef3ef; }
+    .about-panel { position: relative; overflow: hidden; }
+    .about-panel::before { content: ""; position: absolute; top: 0; left: 1.4rem; right: 1.4rem; height: 2px; background: linear-gradient(90deg, #d5d0e5, #e0e7ef, transparent); }
+    /* CV layout, certificate cards, and printable resume columns */
+    .cv-body { width: min(1120px, 100%); }
+    .cv-heading { position: relative; margin-bottom: 1.2rem; }
+    .cv-heading .print-button { top: 0; }
+    .cv-layout { display: grid; grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1.65fr); gap: 1rem; align-items: stretch; }
+    .cv-sidebar, .cv-section { border: 1px solid #eadfe4; border-radius: 0.9rem; background: rgb(255 255 255 / 88%); overflow: hidden; }
+    .cv-sidebar { padding: 0.8rem; }
+    .cv-profile-heading { margin: 0.1rem 0 0.65rem; padding: 0 0.2rem 0.65rem; border-bottom: 1px solid #f0e8ec; text-align: center; }
+    .cv-profile-heading h3 { margin: 0; color: #30313a; font-size: 1rem; line-height: 1.2; }
+    .cv-profile-heading p { margin: 0.25rem 0 0; color: #687486; font-size: 0.72rem; line-height: 1.35; }
+    .cv-portrait { display: block; width: min(9rem, 68%); height: auto; margin: 0.2rem auto 0.8rem; object-fit: contain; }
+    .cv-group { margin: 0 -0.8rem; padding: 0.55rem 0.8rem 0.8rem; border-top: 1px solid #f0e8ec; }
+    .cv-group h3 { margin: 0 -0.8rem 0.6rem; padding: 0.42rem 0.8rem; background: #f0e7eb; color: #3e3a41; font-size: 0.86rem; }
+    .cv-sidebar .cv-group { margin-inline: 0; }
+    .cv-sidebar .cv-group h3 { margin-inline: 0; border-radius: 0.25rem; }
+    .cv-group dl { display: grid; grid-template-columns: 1fr; gap: 0.13rem; margin: 0; font-size: 0.76rem; }
+    .cv-group dt { margin-top: 0.32rem; color: #39465a; font-weight: 600; }
+    .cv-group dd { margin: 0; color: #687486; line-height: 1.45; }
+    .cv-group dd a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+    .cv-group dd a:hover { color: #bd6f8c; text-decoration: underline; }
+    .cv-main { display: grid; gap: 1rem; align-content: stretch; }
+    .cv-section { padding: 1rem; }
+    .cv-section h3 { margin: 0 0 0.8rem; color: #333642; font-size: 1.05rem; letter-spacing: 0.03em; }
+    .cv-section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .cv-section-title > span { color: #b66e89; font-size: 0.72rem; white-space: nowrap; }
+    .cert-list { display: grid; gap: 0.42rem; margin: 0; padding-left: 1.1rem; }
+    .cert-item { display: block; color: #515b69; font-size: 0.76rem; line-height: 1.4; }
+    .cert-item > a { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: 0.75rem; width: 100%; color: inherit; text-decoration: none; }
+    .cert-item > a:hover { color: #bd6f8c; }
+    .cert-thumb { display: block; width: 7rem; height: 4.4rem; border: 1px solid #eadfe4; border-radius: 0.35rem; background: #fff; object-fit: contain; object-position: center; }
+    .cv-timeline { display: grid; gap: 0.85rem; }
+    .cv-timeline > div { display: grid; grid-template-columns: 2.7rem 1fr; gap: 0.7rem; }
+    .cv-timeline > div > b { padding-right: 0.5rem; border-right: 1px solid #decbd4; color: #596273; font-size: 0.68rem; line-height: 1.5; text-align: center; }
+    .cv-timeline p { display: grid; gap: 0.16rem; margin: 0; color: #626d7a; font-size: 0.74rem; }
+    .cv-timeline strong { margin-top: 0.18rem; color: #343c49; }
+    .cv-timeline span { display: block; }
+    @media (max-width: 720px) { .cv-layout { grid-template-columns: 1fr; } .cv-portrait { width: 7rem; } }
+    .panel-number { border-color: #f0e1e8; background: #fcf5f8; color: #b47791; }
+    .panel-label { color: #a47b8d; }
+    .panel-heading h3 { letter-spacing: -0.015em; }
+    .role-grid > div { border: 1px solid #eff0f3; background: linear-gradient(145deg, #fafafd, #f6f7f9); transition: transform 0.2s ease, border-color 0.2s ease; }
+    .role-grid > div:hover { transform: translateY(-2px); border-color: #dedce9; }
+    .mini-icon { display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 0.42rem; background: #eeedf5; color: #77728f; font-size: 0.55rem; }
+    .leadership-role { color: #354155; }
+    .leadership-role a { color: inherit; text-decoration: none; text-underline-offset: 0.18em; }
+    .leadership-role a:hover { color: #bd6f8c; text-decoration: underline; }
+    .leadership-role a span { color: #798391; }
+    .leadership-tags li { border-color: #e9e8ef; background: #fafafd; color: #687286; }
+    .practice-panel { padding: 1rem 1.15rem; }
+    .practice-heading { padding-bottom: 0.65rem; border-bottom: 1px solid #f0f0f3; }
+    .practice-panel .chips li { border-color: #e9e8ef; background: #fafafd; color: #616d7d; }
+    .intro-copy { width: min(54rem, 100%); text-align: left; }
+    .intro-eyebrow { display: flex; align-items: center; gap: 0.55rem; margin: 0 0 1.1rem; color: #a66d82; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.17em; }
+    .intro-eyebrow > span { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #d98eaa; box-shadow: 0 0 0 4px #f7e6ed; }
+    .intro-copy h1 { max-width: 12ch; font-size: clamp(3rem, 9vw, 6.3rem); }
+    .intro-copy .rule { margin: 1.5rem 0 1.1rem; width: 5.5rem; }
+    .intro-copy .degree { max-width: none; margin: 0; font-family: "Instrument Serif", Georgia, serif; font-size: clamp(1.6rem, 4vw, 2.6rem); font-style: normal; color: #39465a; }
+    .intro-copy .degree span { color: #d08aa3; font-style: italic; }
+    .intro-year { margin: 0.45rem 0 1.6rem; color: #798391; font-size: 0.9rem; }
+    .ordinal sup { font-size: 0.62em; vertical-align: super; }
+    .intro-copy .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; max-width: none; margin: 0; }
+    .intro-fact { display: flex; align-items: center; gap: 0.65rem; min-width: 0; padding: 0.85rem; border: 1px solid rgb(218 205 215 / 58%); border-radius: 0.8rem; background: rgb(255 255 255 / 48%); backdrop-filter: blur(8px); }
+    .intro-fact > img { width: 2.5rem; height: 2.5rem; margin-left: auto; object-fit: contain; flex: 0 0 2.5rem; }
+    .intro-fact:nth-child(2) > img { width: 3rem; height: 3rem; flex-basis: 3rem; }
+    .intro-fact-no { color: #bf8299; font-size: 0.63rem; font-weight: 600; letter-spacing: 0.08em; }
+    .intro-fact p { display: grid; gap: 0.22rem; margin: 0; text-align: left; }
+    .intro-fact strong { color: #4a5667; font-size: 0.75rem; font-weight: 600; }
+    .intro-fact p > span { color: #778292; font-size: 0.72rem; line-height: 1.4; }
+    .intro-link { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.25rem; color: #a15f79; font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+    .intro-link span { transition: transform 0.2s ease; }
+    .intro-link:hover span { transform: translate(3px, -3px); }
+    @media (max-width: 640px) {
+      .intro-copy { text-align: center; }
+      .intro-eyebrow { justify-content: center; }
+      .intro-copy h1 { margin-inline: auto; }
+      .intro-copy .rule { margin-inline: auto; }
+      .intro-copy .facts { grid-template-columns: 1fr; }
+      .intro-fact { text-align: left; }
+    }
+    .site-footer { position: fixed; right: clamp(1.15rem, 4.5vw, 2.75rem); bottom: calc(var(--safe-bottom) + 0.55rem); z-index: 39; color: #8e8290; font-size: 0.72rem; letter-spacing: 0.04em; white-space: nowrap; transition: bottom 0.86s cubic-bezier(0.77, 0, 0.18, 1), left 0.86s cubic-bezier(0.77, 0, 0.18, 1), right 0.86s cubic-bezier(0.77, 0, 0.18, 1), transform 0.86s cubic-bezier(0.77, 0, 0.18, 1); }
+    body[data-section="introduction"] .site-footer { left: 50%; right: auto; bottom: calc(var(--safe-bottom) + var(--dock-block) + 0.65rem); transform: translateX(-50%); }
+    /* Final pastel-pink accent overrides */
+    :root { --c1: #d98eaa; --c2: #cf7f9e; --c3: #c87596; --c4: #dfa0b8; }
+    ::selection { background: rgb(231 174 195 / 38%); }
+    .card-milk, .card-jewel { background: linear-gradient(135deg, #f3dfe7, #f5e8ed 55%, #f8e8ed); }
+    .milk-frost { background: linear-gradient(145deg, rgb(255 247 250 / 86%), rgb(250 236 242 / 78%) 64%, rgb(247 228 237 / 70%)); }
+    .orb-a { background: rgb(232 174 197 / 42%); }
+    .orb-b { background: rgb(229 190 204 / 34%); }
+    .orb-c { background: rgb(238 190 209 / 32%); }
+    .intro-gel { background: linear-gradient(125deg, rgb(242 213 225 / 80%), rgb(248 226 235 / 76%) 55%, rgb(244 215 228 / 80%)); }
+    .flow { background: linear-gradient(90deg, rgb(233 184 203 / 58%) 0%, rgb(250 232 239 / 64%) 14%, rgb(238 201 216 / 56%) 30%, rgb(250 226 236 / 60%) 46%, rgb(233 184 203 / 58%) 50%, rgb(250 232 239 / 64%) 64%, rgb(238 201 216 / 56%) 80%, rgb(250 226 236 / 60%) 96%, rgb(233 184 203 / 58%) 100%); }
+    .card-jewel { background: linear-gradient(135deg, #f3dfe7, #f5e8ed 55%, #f8e8ed); }
+    .dock:has(button[aria-current="page"][data-index="1"]),
+    .dock:has(button[aria-current="page"][data-index="3"]) { background: linear-gradient(145deg, #f1d7e2, #f3e1e9 55%, #f6dfe7); }
+    .dock-gel { background: linear-gradient(120deg, #f1d7e2, #f3e1e9 55%, #f6dfe7); }
+    .dock .thumb { background: #fff !important; }
+    .about-portrait img { width: 100%; height: auto !important; aspect-ratio: auto !important; object-fit: contain !important; }
+    .affiliation-logos img { object-fit: contain !important; }
+    .github-links { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; }
+    /* Portfolio gallery, media frames, tags, and expandable project details */
+    .portfolio-heading { margin-bottom: 1.2rem; }
+    .portfolio-tools { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0 1.25rem; }
+    .portfolio-tools input, .portfolio-tools select { min-height: 2.6rem; padding: 0.55rem 0.8rem; border: 1px solid #eadfe4; border-radius: 0.7rem; background: #fff; color: #465365; font: inherit; }
+    .portfolio-tools input { flex: 1 1 16rem; }
+    .portfolio-tools select { flex: 0 0 auto; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .project-card { overflow: hidden; border: 1px solid #eadfe4; border-radius: 0.95rem; background: rgb(255 255 255 / 92%); box-shadow: 0 10px 28px rgb(37 43 59 / 4%); }
+    .project-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; }
+    .project-media { display: grid; place-items: center; min-height: 10rem; overflow: hidden; background: linear-gradient(135deg,#faedf2,#f3e8ed); color: #a77c8c; font-size: 0.8rem; }
+    .project-media img, .project-media video { display: block; width: 100%; height: 100%; min-height: 10rem; object-fit: cover; }
+    .project-copy { padding: 1rem; }
+    .project-copy h3 { margin: 0; color: #303846; font: 400 1.6rem "Instrument Serif", Georgia, serif; }
+    .project-copy p { margin: 0.5rem 0; color: #687486; font-size: 0.82rem; line-height: 1.5; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.65rem 0 0; padding: 0; list-style: none; }
+    .project-tags li { padding: 0.28rem 0.55rem; border: 1px solid #f0dfe6; border-radius: 999px; color: #96697b; font-size: 0.67rem; }
+    .project-repo { display: inline-block; margin-top: 0.8rem; color: #a15f79; font-size: 0.76rem; font-weight: 600; text-decoration: none; }
+    .project-repo:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+    .project-details { margin-top: 0.85rem; border-top: 1px solid #f0e7eb; padding-top: 0.65rem; }
+    .project-details summary { color: #9a627a; cursor: pointer; font-size: 0.76rem; font-weight: 600; }
+    .project-details ul { margin: 0.55rem 0 0; padding-left: 1.1rem; color: #687486; font-size: 0.75rem; line-height: 1.55; }
+    .project-team { display: flex; flex-wrap: wrap; gap: 0.45rem 0.8rem; margin: 0.45rem 0; padding: 0; list-style: none; }
+    .project-team li, .project-team a { color: #5d6877; font-size: 0.75rem; }
+    .project-team a { text-decoration-color: #d9a5b8; text-underline-offset: 0.15em; }
+    .project-tech { margin-top: 0.55rem !important; color: #8a7180 !important; font-size: 0.7rem !important; }
+    .project-empty { padding: 1rem; color: #7a8290; font-size: 0.85rem; }
+    #portfolio .card-body { width: min(1160px, 100%); }
+    .portfolio-heading { position: relative; padding: 0 0 1rem; border-bottom: 1px solid #ece7eb; }
+    .portfolio-heading::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 3.4rem; height: 2px; background: linear-gradient(90deg,#d98eaa,#f0c8d7); }
+    .portfolio-heading h2 { font-size: clamp(3.2rem, 7vw, 5.2rem); }
+    .portfolio-heading .about-subtitle { max-width: 38rem; }
+    .portfolio-tools { align-items: center; padding: 0.65rem; border: 1px solid #eee6ea; border-radius: 0.95rem; background: rgb(255 255 255 / 75%); box-shadow: 0 8px 24px rgb(37 43 59 / 3%); }
+    .portfolio-tools input, .portfolio-tools select { border-color: #eee5e9; background: #fff; }
+    .portfolio-tools input:focus, .portfolio-tools select:focus { outline: 2px solid #e8bfd0; outline-offset: 1px; }
+    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; align-items: stretch; }
+    .project-card { position: relative; display: flex; flex-direction: column; border-color: #e9e2e6; border-radius: 1.1rem; box-shadow: 0 12px 34px rgb(37 43 59 / 5%); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: #e7c6d3; box-shadow: 0 18px 38px rgb(78 54 67 / 10%); }
+    .project-card.featured { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border-color: #e5c5d1; background: linear-gradient(130deg,#fff,#fdf8fa); }
+    .project-card.featured::before { content: "FEATURED PROJECT"; position: absolute; z-index: 1; top: 0.85rem; left: 0.85rem; padding: 0.35rem 0.58rem; border: 1px solid rgb(255 255 255 / 70%); border-radius: 999px; background: rgb(255 255 255 / 88%); color: #a7657f; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.13em; backdrop-filter: blur(8px); }
+    .project-media { min-height: 12rem; background: radial-gradient(ellipse at 50% 40%,#fff,#f8e9ef 64%,#f3e4eb); }
+    .project-card.featured .project-media { min-height: 19rem; }
+    .project-card.featured .project-media img { object-fit: contain; padding: 2rem; }
+    .project-media:has(video) { aspect-ratio: 16 / 9; min-height: 0; background: linear-gradient(135deg, #f8e8ee, #f2dce5); }
+    .project-media video { width: 100%; height: 100%; min-height: 0; aspect-ratio: 16 / 9; object-fit: contain; object-position: center; background: linear-gradient(135deg, #f8e8ee, #f2dce5); }
+    .project-card.featured .project-media:has(video) { min-height: 0; aspect-ratio: 16 / 9; }
+    .project-media img, .project-media video { transition: transform 0.45s ease; }
+    .project-card:hover .project-media img, .project-card:hover .project-media video { transform: scale(1.025); }
+    .project-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.2rem; }
+    .project-copy h3 { font-size: clamp(1.7rem, 3vw, 2.15rem); }
+    .project-copy > p { min-height: 2.8em; font-size: 0.87rem; line-height: 1.6; }
+    .project-tags { margin-top: 0.35rem; }
+    .project-tags li { background: #fff8fa; }
+    .project-repo { margin-top: auto; padding-top: 0.8rem; }
+    .project-details { width: 100%; }
+    .project-details[open] { padding-bottom: 0.35rem; }
+    .project-details summary { padding: 0.25rem 0; }
+    .project-team a:hover { color: #a15f79; }
+    .project-card.featured .project-copy { padding: clamp(1.25rem, 3vw, 2rem); }
+    #portfolio .section-scroll { background: radial-gradient(ellipse at 92% 4%, rgb(246 220 231 / 42%), transparent 32%), linear-gradient(180deg,#fff,#fdfbfc); }
+    .portfolio-heading { margin-bottom: 1.5rem; padding-bottom: 1.25rem; }
+    .portfolio-heading h2 { letter-spacing: -0.045em; }
+    .portfolio-heading .kicker { color: #b46d88; }
+    .portfolio-tools { position: sticky; top: 0.25rem; z-index: 5; margin: 1.1rem 0 1.4rem; backdrop-filter: blur(14px); }
+    .portfolio-tools input { padding-left: 1rem; }
+    .portfolio-tools input::placeholder { color: #a0a5af; }
+    .project-grid { gap: 1.25rem; }
+    .project-card { border-radius: 1.15rem; background: linear-gradient(145deg,#fff,#fdfbfc); }
+    .project-card:not(.featured) .project-media { aspect-ratio: 16 / 9; min-height: 0; }
+    .project-card:not(.featured) .project-media:has(video) { aspect-ratio: 16 / 9; }
+    .project-card:not(.featured) .project-copy { padding: 1.15rem 1.25rem 1.25rem; }
+    .project-copy h3 { letter-spacing: -0.02em; }
+    .project-tags li { background: linear-gradient(145deg,#fff,#fff8fa); transition: background 0.2s ease, border-color 0.2s ease; }
+    .project-card:hover .project-tags li { border-color: #eac6d4; }
+    .project-details { border-color: #f1e6eb; }
+    .project-details[open] { padding: 0.8rem 0.9rem; border: 1px solid #f0e0e7; border-radius: 0.8rem; background: #fffafb; }
+    .project-details summary::marker { color: #d28aa4; }
+    .project-team li { padding: 0.28rem 0.55rem; border: 1px solid #f0e3e9; border-radius: 999px; background: #fff; }
+    .project-tech { padding-top: 0.55rem; border-top: 1px solid #f0e7eb; line-height: 1.5; }
+    .project-card.featured .project-copy > p { font-size: 0.92rem; }
+    .project-card.featured .project-tags li { background: #fff; }
+    @media (max-width: 680px) {
+      .portfolio-tools { position: relative; top: auto; }
+      .project-card.featured .project-media { min-height: 0; }
+      .project-card.featured .project-copy { padding: 1.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .project-card, .project-media img, .project-media video { transition: none; } }
+    @media (max-width: 680px) { .project-grid, .project-card.featured { grid-template-columns: 1fr; } .project-card.featured { grid-column: auto; } .project-media:has(video), .project-media video { aspect-ratio: 16 / 9; } }
+    .about-panel::before { background: linear-gradient(90deg, #e9bfd0, #f1dbe4, transparent); }
+    .panel-number, .mini-icon { border-color: #f0dce5; background: #fcf3f7; color: #b47791; }
+    .role-grid > div:hover { border-color: #edcbd9; }
+    .leadership-tags li { border-color: #f0dfe6; }
+    .about-heading::after { background: linear-gradient(90deg, #d98eaa, #f0c8d7); }
+    #about .section-scroll { background: transparent; }
+    @media (prefers-reduced-motion: reduce) {
+      .about-portrait img, .role-grid > div { transition: none; }
+    }
+
+    @media (max-width: 879px) {
+      .about-dashboard { grid-template-columns: minmax(11rem, 0.7fr) minmax(0, 1.5fr); }
+    }
+    @media (max-width: 620px) {
+      .about-dashboard { grid-template-columns: 1fr; }
+      .profile-panel { display: grid; grid-template-columns: minmax(6.5rem, 0.65fr) minmax(0, 1fr); column-gap: 1rem; align-items: center; }
+      .about-portrait { grid-row: span 2; width: 100%; }
+      .about-portrait img { aspect-ratio: 1 / 1; }
+      .about-portrait figcaption { font-size: 0.72rem; }
+      .profile-meta { margin-top: 0; align-self: end; }
+      .profile-school { align-self: start; margin-top: 0.45rem; }
+      .role-grid { grid-template-columns: 1fr; }
+      .role-grid > div { grid-template-columns: auto 1fr; align-items: center; }
+      .role-grid small { grid-column: 2; }
+      .contact-grid, .detail-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: letter portrait; margin: 0.3in; }
+      html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+      .stage { position: static !important; height: auto !important; overflow: visible !important; perspective: none !important; }
+      .card { display: none !important; }
+      .card.is-current { position: relative !important; display: block !important; inset: auto !important; width: 100% !important; height: auto !important; overflow: visible !important; visibility: visible !important; transform: none !important; box-shadow: none !important; }
+      .card-bg, .cursor-gel, .dock, .site-footer, .print-button { display: none !important; }
+      .card-scroll, .intro-scroll, .section-scroll { position: static !important; display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; }
+      .card-body { width: 100% !important; max-width: none !important; margin: 0 !important; animation: none !important; }
+      .intro-copy { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 1rem 0 2rem !important; opacity: 1 !important; transform: none !important; }
+      [aria-hidden="true"] { visibility: visible !important; }
+      .about-dashboard { grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.8fr) !important; }
+      .profile-panel, .about-panel, .practice-panel, .contact-panel, .details-panel { break-inside: avoid; box-shadow: none !important; }
+      .about-heading { position: relative !important; }
+      .print-date { position: absolute; top: 0; right: 0; display: block; margin: 0; color: #64748b; font-size: 8pt; text-align: right; }
+      #cv.is-current { height: 10.4in !important; max-height: 10.4in !important; overflow: hidden !important; }
+      #cv.is-current .section-scroll { height: 10.4in !important; max-height: 10.4in !important; overflow: hidden !important; }
+      #cv.is-current .cv-body { width: 100% !important; max-width: 100% !important; margin: 0 auto !important; transform: scale(0.78); transform-origin: top center; }
+      #cv.is-current .cv-sidebar { min-width: 0 !important; overflow: visible !important; }
+      #cv.is-current .cv-group { margin-left: 0 !important; margin-right: 0 !important; }
+      #cv.is-current .cv-group h3 { margin-left: 0 !important; margin-right: 0 !important; }
+      #cv.is-current .cv-layout { grid-template-columns: minmax(11rem, 0.72fr) minmax(0, 1.65fr) !important; gap: 0.55rem !important; }
+      #cv.is-current .cv-main { gap: 0.4rem !important; }
+      #cv.is-current .cv-section, #cv.is-current .cv-sidebar { padding: 0.45rem !important; }
+      #cv.is-current .cv-group { padding: 0.3rem 0.45rem 0.4rem !important; }
+      #cv.is-current .cv-group h3 { padding: 0.25rem 0.45rem !important; }
+      #cv.is-current .cv-group dl, #cv.is-current .cert-item, #cv.is-current .cv-timeline p { font-size: 7.4pt !important; }
+      #cv.is-current .cert-list, #cv.is-current .cv-timeline { gap: 0.2rem !important; }
+      #cv.is-current .cert-thumb { width: 5.5rem !important; height: 3.2rem !important; }
+      #cv.is-current .cert-item > a { grid-template-columns: 5.5rem minmax(0, 1fr) !important; gap: 0.35rem !important; }
+      #about.is-current { height: 10.4in !important; max-height: 10.4in !important; overflow: hidden !important; break-after: avoid-page !important; page-break-after: avoid !important; }
+      #about.is-current .section-scroll { height: 10.4in !important; max-height: 10.4in !important; overflow: hidden !important; }
+      #about.is-current .card-body { width: 138.89% !important; margin-left: -19.445% !important; transform: scale(0.72); transform-origin: top center; }
+      #about.is-current .about-dashboard { grid-template-columns: minmax(11rem, 0.62fr) minmax(0, 1.8fr) !important; gap: 0.55rem !important; }
+      #about.is-current .about-heading { margin-bottom: 0.65rem !important; padding-bottom: 0.5rem !important; }
+      #about.is-current .about-heading h2 { font-size: 2.5rem !important; }
+      #about.is-current .profile-panel, #about.is-current .about-panel, #about.is-current .contact-panel, #about.is-current .practice-panel, #about.is-current .details-panel { padding: 0.55rem !important; margin-top: 0.5rem !important; border-radius: 0.45rem !important; }
+      #about.is-current .about-main { gap: 0.5rem !important; }
+      #about.is-current .about-portrait img { max-height: 3.5in !important; width: auto !important; max-width: 100% !important; margin-inline: auto !important; }
+      #about.is-current .contact-grid, #about.is-current .detail-grid { gap: 0.25rem !important; }
+      #about.is-current .chips { gap: 0.2rem !important; }
+      #about.is-current .chips li, #about.is-current .leadership-tags li { padding: 0.2rem 0.35rem !important; font-size: 7pt !important; }
+      #about.is-current .practice-panel, #about.is-current .details-panel { break-inside: avoid !important; }
+    }
+  </style>
+</head>
+<body class="preload" data-dock="bottom">
+  <main class="stage">
+    <section class="card card-milk is-current" id="introduction" aria-label="Introduction">
+      <div class="card-bg">
+        <span class="flow slow"></span>
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+        <div class="milk-frost"></div>
+        <div class="milk-shine"></div>
+        <div class="intro-gel">
+          <span class="flow"></span>
+          <div class="gloss"></div>
+        </div>
+      </div>
+      <div class="card-scroll intro-scroll">
+        <div class="intro-copy">
+          <p class="intro-eyebrow"><span></span> PROFILE · 2026 – 2027 </p>
+          <h1>Arnica N. Arturo</h1>
+          <div class="rule" aria-hidden="true"></div>
+          <p class="degree"><span>BS </span>Computer Science <span>with Specialization in</span> Data Science</p>
+          <p class="intro-year"><span class="ordinal">4<sup>th</sup></span>-year student · University of Perpetual Help System DALTA</p>
+          <div class="facts">
+            <div class="intro-fact"><span class="intro-fact-no">01</span><p><strong>University</strong><span>UPHSD · Las Piñas Campus</span></p><img src="assets/uphsd-logo.png" alt="UPHSD logo"></div>
+            <div class="intro-fact"><span class="intro-fact-no">02</span><p><strong>Leadership</strong><span>Vice President of External Affairs · JPCS UPHSD-LP</span></p><img src="assets/jpcs-uphsd-lp-logo.png" alt="JPCS UPHSD-LP logo"></div>
+            <div class="intro-fact"><span class="intro-fact-no">03</span><p><strong>Focus</strong><span>Software development · Data Analytics · AI</span></p></div>
+          </div>
+          <a class="intro-link" href="#about">Explore my profile <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-paper is-ahead" id="about" aria-labelledby="about-title" aria-hidden="true" inert>
+      <div class="card-bg">
+        <div class="paper-sheen"></div>
+      </div>
+      <div class="card-scroll section-scroll">
+        <div class="card-body">
+          <header class="about-heading">
+            <p class="kicker">02 — About</p>
+            <h2 id="about-title">About Me</h2>
+            <p class="about-subtitle">Computer science student · Data science · Student leader</p>
+            <p class="print-date"><time id="print-generated-date"></time></p>
+            <button class="print-button" type="button" aria-label="Print current page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17 11h.01"/></svg>Print</button>
+          </header>
+          <div class="about-dashboard">
+            <aside class="profile-panel">
+              <figure class="about-portrait">
+                <img src="assets/arnica-portrait.png" alt="Portrait of Arnica N. Arturo">
+                <figcaption>Arnica N. Arturo || BSCS-DS 4</figcaption>
+              </figure>
+              <div class="profile-meta">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>BS Computer Science</span>
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Specializing in Data Science</span>
+              </div>
+              <a class="profile-school" href="https://perpetualdalta.edu.ph/" target="_blank" rel="noopener noreferrer">University of Perpetual Help System DALTA – Las Piñas Campus</a>
+              <div class="affiliations">
+                <p class="affiliations-label">Affiliations</p>
+                <div class="affiliation-logos">
+                  <a href="https://perpetualdalta.edu.ph/" target="_blank" rel="noopener noreferrer" aria-label="University of Perpetual Help System DALTA website"><img src="assets/uphsd-logo.png" alt="UPHSD logo"></a>
+                  <a href="https://philippinecomputersociety.org/jpcs/" target="_blank" rel="noopener noreferrer" aria-label="Junior Philippine Computer Society website"><img src="assets/jpcs-logo.png" alt="JPCS logo"></a>
+                  <a href="https://www.facebook.com/jpcs.uphsdchapter" target="_blank" rel="noopener noreferrer" aria-label="JPCS UPHSD Las Piñas Facebook page"><img src="assets/jpcs-uphsd-lp-logo.png" alt="JPCS UPHSD-LP logo"></a>
+                </div>
+              </div>
+              <section class="contact-panel" aria-label="Contact details">
+                <p class="contact-label">Contact</p>
+                <div class="contact-grid">
+                  <div class="contact-item"><span>Email</span><a href="mailto:arnicaarturo0@gmail.com">arnicaarturo0@gmail.com</a></div>
+                  <div class="contact-item"><span>Mobile</span><a href="tel:+639288682762">0928 868 2762</a></div>
+                  <div class="contact-item"><span>Facebook</span><a href="https://www.facebook.com/arnica.arturo/" target="_blank" rel="noopener noreferrer">Arnica Arturo</a></div>
+                  <div class="contact-item"><span>LinkedIn</span><a href="https://www.linkedin.com/in/arnica-arturo-333605455/" target="_blank" rel="noopener noreferrer">Arnica Arturo</a></div>
+                  <div class="contact-item"><span>GitHub</span><div class="github-links"><a href="https://github.com/nik-111" target="_blank" rel="noopener noreferrer">nik-111</a><a href="https://github.com/orenjiadraeb" target="_blank" rel="noopener noreferrer">orenjiadraeb</a></div></div>
+                </div>
+              </section>
+            </aside>
+            <div class="about-main">
+              <section class="about-panel build-panel" aria-labelledby="build-title">
+                <div class="panel-heading"><span class="panel-number">01</span><div><p class="panel-label">WHAT I DO</p><h3 id="build-title">I build across the stack</h3></div></div>
+                <p class="panel-intro">From a first concept to a working product, I enjoy turning ideas into useful software.</p>
+                <div class="role-grid">
+                  <div><span class="mini-icon">01</span><strong>Front end</strong><small>Interfaces & web experiences</small></div>
+                  <div><span class="mini-icon">02</span><strong>Back end</strong><small>Logic, data & integrations</small></div>
+                  <div><span class="mini-icon">03</span><strong>Full stack</strong><small>End-to-end applications</small></div>
+                </div>
+              </section>
+              <section class="about-panel leadership-panel" aria-labelledby="leadership-title">
+                <div class="panel-heading"><span class="panel-number">02</span><div><p class="panel-label">LEADERSHIP · AY 2026–2027</p><h3 id="leadership-title">Connecting people & ideas</h3></div></div>
+                <p class="leadership-role"><a href="https://www.facebook.com/jpcs.uphsdchapter" target="_blank" rel="noopener noreferrer">Vice President of External Affairs <span>JPCS UPHSD – Las Piñas Campus</span></a></p>
+                <div class="leadership-role secondary-role"><a href="https://philippinecomputersociety.org/jpcs/" target="_blank" rel="noopener noreferrer">Designated Representative <span>JPCS National Council (JNC)</span></a></div>
+                <ul class="leadership-tags"><li>External relations</li><li>Project coordination</li><li>Communications</li><li>Strategy & documentation</li></ul>
+              </section>
+              <section class="about-panel practice-panel" aria-label="Tools and areas">
+                <div class="practice-heading"><span class="panel-number">03</span><div class="practice-heading-copy"><p class="kicker">TOOLS &amp; AREAS</p><span>TECHNICAL PRACTICE</span></div></div>
+                <ul class="chips">
+                  <li>Java</li><li>Python</li><li>TypeScript</li><li>SQL</li><li>Firebase</li><li>Microsoft Excel</li><li>Web</li><li>Mobile</li><li>Data analysis</li><li>Artificial intelligence</li><li>API integration</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+          <section class="details-panel" aria-label="Additional profile details">
+            <p class="details-heading">Personal</p>
+            <div class="detail-grid">
+              <div class="detail-item"><span>AGE</span><strong><span class="age-number" id="age-value">21</span> years old</strong></div>
+              <div class="detail-item"><span>Birthday</span><strong>April 25, 2005</strong></div>
+              <div class="detail-item"><span>Location</span><strong>Bacoor, Cavite</strong></div>
+              <div class="detail-item"><span>Languages</span><strong>Tagalog · English</strong></div>
+            </div>
+            <p class="details-heading">Core strengths</p>
+            <ul class="chips"><li>Public speaking</li><li>Communication</li><li>Team leadership</li><li>Adaptable</li><li>Creative</li><li>Time management</li><li>Resourceful</li><li>Critical thinking</li><li>Problem solving</li></ul>
+            <p class="details-heading">Administrative & project support</p>
+            <ul class="chips"><li>Email management</li><li>Paperwork</li><li>Technical documentation</li><li>Project management</li><li>Project coordination</li></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-jewel is-ahead" id="cv" aria-labelledby="cv-title" aria-hidden="true" inert>
+      <div class="card-bg">
+        <span class="flow slow"></span>
+        <div class="gloss"></div>
+      </div>
+      <div class="card-scroll section-scroll">
+        <div class="card-body cv-body">
+          <header class="cv-heading"><p class="kicker">03 — Record</p><h2 id="cv-title">Curriculum Vitae</h2><p class="print-date"><time class="cv-generated-date"></time></p><button class="print-button" type="button" aria-label="Print current page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17 11h.01"/></svg>Print</button></header>
+          <div class="cv-layout">
+            <aside class="cv-sidebar">
+              <img class="cv-portrait" src="assets/arnica-cv-portrait.png" alt="Portrait of Arnica N. Arturo">              <div class="cv-profile-heading"><h3>Arnica N. Arturo</h3><p>BS Computer Science with Specialization in Data Science</p></div>
+              <section class="cv-group"><h3>Contact</h3><dl><dt>Phone</dt><dd>+63 928 868 2762</dd><dt>Email</dt><dd>arnicaarturo0@gmail.com</dd><dt>Address</dt><dd>#64 Palladium Street, Platinumville, San Nicolas III, Bacoor, Cavite City</dd></dl></section>
+              <section class="cv-group"><h3>Personal Information</h3><dl><dt>Age</dt><dd><span id="cv-age">21</span> years old</dd><dt>Birthdate</dt><dd>April 25, 2005</dd><dt>Birthplace</dt><dd>Quezon City</dd><dt>Civil status</dt><dd>Single</dd><dt>Nationality</dt><dd>Filipino</dd><dt>Languages</dt><dd>Tagalog · English</dd><dt>Facebook</dt><dd><a href="https://www.facebook.com/arnica.arturo/" target="_blank" rel="noopener noreferrer">Arnica Arturo</a></dd><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/arnica-arturo-333605455/" target="_blank" rel="noopener noreferrer">Arnica Arturo</a></dd><dt>GitHub</dt><dd><a href="https://github.com/nik-111" target="_blank" rel="noopener noreferrer">nik-111</a> · <a href="https://github.com/orenjiadraeb" target="_blank" rel="noopener noreferrer">orenjiadraeb</a></dd></dl></section>
+              <section class="cv-group"><h3>Educational Background</h3><dl><dt>Primary · 2011–2017</dt><dd>Brookstone Academy of the South</dd><dt>Secondary · 2017–2023</dt><dd>Golden Acres National High School</dd><dt>Tertiary · 2023–2027</dt><dd>Bachelor of Science in Computer Science with Specialization in Data Science<br>University of Perpetual Help System DALTA, Las Piñas Campus</dd></dl></section>
+            </aside>
+            <div class="cv-main">
+              <section class="cv-section cert-section"><div class="cv-section-title"><h3>Certifications &amp; Seminars Attended</h3><span><b id="cert-count">0</b> items</span></div><ul class="cert-list">
+                <li class="cert-item"><a href="CV%20Certificates/BITS%2C%20BLOCKS%2C%20AND%20BEYOND_%20THE%20AMAZING%20WORLD%20OF%20BLOCKCHAIN%20WEBINAR%20CERTIFICATE.pdf" target="_blank" rel="noopener noreferrer"><img class="cert-thumb" src="assets/cert-previews/01-blockchain.png" alt="First page certificate preview"><span>Bits, Blocks, and Beyond: The Amazing World of Blockchain</span></a></li>
+                <li class="cert-item"><a href="CV%20Certificates/Bits%20to%20Brilliance.pdf" target="_blank" rel="noopener noreferrer"><img class="cert-thumb" src="assets/cert-previews/02-bits-to-brilliance.png" alt="First page certificate preview"><span>Bits to Brilliance: AI &amp; Robotics – From Code to Creation, Redefining Reality in the Age of Innovation</span></a></li>
+                <li class="cert-item"><a href="CV%20Certificates/Marketing%20ME%20Live.pdf" target="_blank" rel="noopener noreferrer"><img class="cert-thumb" src="assets/cert-previews/03-marketing-me-live.png" alt="First page certificate preview"><span>Marketing ME Live</span></a></li>
+                <li class="cert-item"><a href="CV%20Certificates/Certificate%20of%20Participation%20%5BPixels%20%26%20Patterns%5D.pdf" target="_blank" rel="noopener noreferrer"><img class="cert-thumb" src="assets/cert-previews/04-pixels-patterns.png" alt="First page certificate preview"><span>Pixels &amp; Patterns: Uniting Data Science and Game Magic</span></a></li>
+                <li class="cert-item"><a href="CV%20Certificates/Data%20Privacy%20and%20Cyber%20Awareness%20Campaign.pdf" target="_blank" rel="noopener noreferrer"><img class="cert-thumb" src="assets/cert-previews/05-data-privacy.png" alt="First page certificate preview"><span>Data Privacy and Cyber Awareness Campaign</span></a></li>
+                <li class="cert-item"><a href="CV%20Certificates/Techtonic%20Shift.pdf" target="_blank" rel="noopener noreferrer"><img class="cert-thumb" src="assets/cert-previews/06-techtonic-shift.png" alt="First page certificate preview"><span>Techtonic Shift: From Classroom to Career</span></a></li>
+                <li class="cert-item"><a href="CV%20Certificates/DATALINK%20Enrichment%20Seminar%20Certificates%20of%20Participation.pdf" target="_blank" rel="noopener noreferrer"><img class="cert-thumb" src="assets/cert-previews/07-datalink.png" alt="First page certificate preview"><span>DATALINK: Where Data Drives Intelligent and Secure Digital Worlds</span></a></li>
+                <li class="cert-item"><a href="CV%20Certificates/Building%20an%20AI-Ready%20Workforce.pdf" target="_blank" rel="noopener noreferrer"><img class="cert-thumb" src="assets/cert-previews/08-ai-ready-workforce.png" alt="First page certificate preview"><span>Building an AI-Ready Workforce: Lessons from Singapore for the Philippines</span></a></li>
+                <li class="cert-item"><a href="CV%20Certificates/Data_Analytics_Essentials_certificate_arnicaarturo0-gmail-com_428b8557-d90d-4b79-82c8-fd7892ca7de4.pdf" target="_blank" rel="noopener noreferrer"><img class="cert-thumb" src="assets/cert-previews/09-cisco-data-analytics.png" alt="First page certificate preview"><span>CISCO Data Analytics Essentials</span></a></li>
+              </ul></section>
+              <section class="cv-section"><h3>Affiliations</h3><div class="cv-timeline"><div><b>2017<br>–<br>2020</b><p><strong>PNP Taekwondo Association</strong><span>Dependent Member (2017–2020)</span><strong>Philippine Taekwondo Association</strong><span>Member since 2017</span><strong>Supreme Student Council</strong><span>Grade 8 Representative (1st–2nd Quarter, 2018)</span></p></div><div><b>2025<br>–<br>2027</b><p><strong>Homeroom</strong><span>Secretary (2025–2026)</span><strong>Junior Philippine Computer Society,<br>UPHSD-LP Chapter</strong><span>Member since 2025</span><span><span class="ordinal">3<sup>rd</sup> Year Level Representative (2025–2026)</span><span>Vice President of External Affairs (2026–2027)</span><span>National Council Representative (2026–2027)</span></p></div></div></section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-paper is-ahead" id="portfolio" aria-labelledby="portfolio-title" aria-hidden="true" inert>
+      <div class="card-bg">
+        <div class="paper-sheen"></div>
+      </div>
+      <div class="card-scroll section-scroll">
+        <div class="card-body portfolio-body">
+          <header class="portfolio-heading"><p class="kicker">04 — Work</p>
+          <h2 id="portfolio-title">Portfolio</h2>
+          <p class="about-subtitle">Selected work, experiments, and things I’ve built.</p></header>
+          <div class="portfolio-tools"><input id="project-search" type="search" placeholder="Search projects or tags…" aria-label="Search projects"><select id="project-filter" aria-label="Filter by tag"><option value="all">All tags</option></select></div>
+          <div class="project-grid" id="project-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Arnica Arturo · 2026–2027</footer>
+
+  <nav class="dock" aria-label="Directory">
+    <div class="dock-gel" aria-hidden="true">
+      <span class="flow"></span>
+      <div class="gloss"></div>
+    </div>
+    <div class="dock-track" style="--i: 0">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-index="0" aria-current="page">
+        <span class="label-full">Introduction</span>
+        <span class="label-short">Intro</span>
+      </button>
+      <button type="button" data-index="1">
+        <span class="label-full">About Me</span>
+        <span class="label-short">About</span>
+      </button>
+      <button type="button" data-index="2">
+        <span class="label-full">Curriculum Vitae</span>
+        <span class="label-short">CV</span>
+      </button>
+      <button type="button" data-index="3">
+        <span class="label-full">Portfolio</span>
+        <span class="label-short">Portfolio</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const names = ["introduction", "about", "cv", "portfolio"];
+    const cards = [...document.querySelectorAll(".card")];
+    const buttons = [...document.querySelectorAll(".dock button")];
+    const track = document.querySelector(".dock-track");
+    const dock = document.querySelector(".dock");
+    const gelLayers = [...document.querySelectorAll(".card-bg")].map((layer) => {
+      const gelLayer = document.createElement("span");
+      gelLayer.className = "cursor-gel";
+      gelLayer.setAttribute("aria-hidden", "true");
+      layer.append(gelLayer);
+      return { layer, card: layer.closest(".card") };
+    });
+    const gel = document.querySelector(".intro-gel");
+    const copy = document.querySelector(".intro-copy");
+    // Project content powers the gallery, tag filters, media, and expandable details.
+    const projects = [
+      {name:"MeEco+", featured:true, description:"An eco-tracking and recommendation mobile application for Android and iOS that helps people make more sustainable consumer and lifestyle choices.", tags:["Featured","Sustainability","Carbon tracking","Mobile app","Android","iOS","React Native","Expo","Firebase","GPS","AI"], media:"assets/MeEco+.mp4", repo:"https://github.com/orenjiadraeb/MeEco-", team:[{name:"Arnica Arturo"},{name:"Francheska Lorensci Arca",url:"https://www.linkedin.com/in/cheska-arca-893712456/"},{name:"Edwin David Jr.",url:"https://www.linkedin.com/in/edwin-david-a3b582369/"}], details:["Logs transport, food, and household energy activities and calculates a weighted Main Carbon Score from 0–100.","Tracks weekly activity and impact history, with a printable impact report and score explanations.","Scans food photos to estimate food types and grams; scan results can be reviewed and corrected.","Reads electricity bills with on-device OCR and lets users confirm the billing period and extracted kWh.","Tracks GPS trips, suggests eco-friendly places and routes, and provides Eco Tips and Eco Chat.","Includes user accounts and profiles, login streaks, notifications, accessibility settings, and an administrator dashboard."], tech:"React Native · Expo · TypeScript · Firebase Auth/Firestore · FastAPI · Python · Gemini · Tesseract.js · Expo Location"},
+      {name:"MeEco", description:"The original MeEco prototype: a manual version of MeEco+ for Android and iOS, without AI or automated features.", tags:["Prototype","Manual tracking","Sustainability","Carbon tracking","Mobile app","Android","iOS","React Native","Expo","Firebase","GPS"], media:"assets/MeEco.mp4", repo:"https://github.com/orenjiadraeb/MeEco", team:[{name:"Arnica Arturo"},{name:"Francheska Lorensci Arca",url:"https://www.linkedin.com/in/cheska-arca-893712456/"}], details:["Log sustainability activities manually, without AI-powered recognition or automatic capture features.","The prototype that preceded MeEco+, establishing the core eco-tracking concept."], tech:"React Native · Expo · TypeScript · Firebase Auth/Firestore · Python · Expo Location"},
+      {name:"NyoUI", description:"A gesture-controlled messaging application that reimagines digital communication for older adults and people with limited physical capabilities.", tags:["Accessibility","Assistive technology","Gesture control","Voice interaction","Messaging","UI/UX"], media:"assets/NyoUI.mp4", repo:"https://github.com/orenjiadraeb/nuihci", team:[{name:"Arnica Arturo"},{name:"Francheska Lorensci Arca",url:"https://www.linkedin.com/in/cheska-arca-893712456/"},{name:"Kairi Bautista",url:"https://www.facebook.com/my1upgirl"},{name:"Charlie Makayan",url:"https://www.facebook.com/charlie.makayan"},{name:"Isaiah John Villanueva",url:"https://www.linkedin.com/in/isaiah-john-villanueva-24979b449/"},{name:"Khalel Emmanuel Villaseñor",url:"https://www.linkedin.com/in/khalel-villasenor-353856455/"}], details:["Reimagines messaging around natural gesture and voice input instead of relying on precise mouse or touchscreen interactions.","Designed to support older adults and people with limited physical capabilities, including people who may find small controls difficult to use.","Aims to make it easier to navigate and communicate independently, with fewer complicated procedures and small buttons."], tech:"Gesture interaction · Voice input · Accessible messaging · UI/UX"},
+      {name:"AttendEZ", description:"An offline attendance app for events on a local Wi-Fi network. Organizers run the server on a PC, and attendees check in from their phones without external internet or API requests.", tags:["Attendance","Offline","Local network","Web app","Node.js","QR check-in","Wi-Fi","CSV reports","JavaScript"], media:"assets/AttendEZ.mp4", repo:"https://github.com/nik-111/AttendEZ", team:[{name:"Arnica Arturo"}], details:["Create separate JPCS and CCS-SC organizer accounts, events, attendance records, and reports.","Attendees connect to the organizer’s local Wi-Fi or hotspot and check in through a QR code.","Check-in uses a three-round-trip latency check to help ensure a responsive local connection.","Configure event-specific ID formats, attendee email collection, and multiple student check-ins from one phone.","Search and filter attendance reports by attendee details, attendance, year level, and course; edit rows or record attendance manually.","Download CSV reports by event and attendance time before deleting saved reports."], tech:"Node.js · JavaScript · HTML · CSS · HTTPS/TLS · QR Code · Local JSON storage"},
+      {name:"FIELDNOTE", description:"A private, offline-first field documentation app for organizing observations, evidence, and connected entities into structured records and printable reports.", tags:["Featured","Field documentation","Offline-first","Privacy","Android","Capacitor"], media:"assets/FIELDNOTE.mp4", repo:"https://github.com/nik-111/FIELDNOTE", team:[{name:"Arnica Arturo"}], details:["Create and manage field sessions with typed notes, voice recordings, and photo captures; automatically record capture time and optional GPS location.","Organize events with classifications, source/status labels, editable details, and field-by-field change history.","Link reusable people, places, vehicles, and other entities across events; explore connections in draggable session and entity boards.","Search records and filter or sort sessions; pin, hide, restore, review, close, and export records.","Generate date-filtered chronologies, narrative reports, activity summaries, photo sheets, and printable boards with a generated date.","Back up and restore all app data or export individual sessions and entities as portable JSON.","Android home-screen Quick Capture widget queues Entry, Voice, and Photo captures for automatic import the next time the app opens.","Stores records locally in the browser or Android WebView; the Android app works offline and removes Internet permission."], tech:"HTML · CSS · JavaScript · Capacitor · Android · localStorage"},
+      {name:"BaHi", description:"A personal family tracker that shows which family members are home using GPS location and Wi-Fi connectivity, with an audit log of activity times.", tags:["Family tracker","Location tracking","GPS","Wi-Fi","Presence","Audit log","Mobile app","Application"], media:"assets/BaHi.mp4", team:[{name:"Arnica Arturo"}], details:["See which family members are home or away using GPS and Wi-Fi connectivity.","Review an audit log of recorded activity times."], tech:"JavaScript · Capacitor · Android · localStorage · React Native · Expo · TypeScript · Firebase Auth/Firestore · Python · Expo Location"},
+      {name:"PupUp", description:"A personal dog growth tracker for Android, with estimated adult weight, age- and weight-based food guidance, and stored pet profiles.", tags:["Android","Android application","Pet care","Dog tracker","Growth tracker","Weight estimate","Feeding guide","Pet profile","Mobile app"], media:"assets/PupUp.mp4", team:[{name:"Arnica Arturo"}], details:["Track a dog’s growth and estimated adult weight.","Estimate food amounts based on the pet’s age and weight.","Store pet information in a personal profile."], tech:"JavaScript · Capacitor · Android · localStorage"},
+      {name:"JPongCS", description:"A retro JPCS-themed Pong survival game: keep the ball in play against a CPU that never misses as the ball accelerates.", tags:["Featured","Game","JavaScript","Canvas","Arcade","Survival"], media:"assets/JPongCS.mp4", repo:"https://github.com/orenjiadraeb/JPongCS", team:[{name:"Arnica Arturo"},{name:"Timothy James Galon",url:"https://www.facebook.com/timothy.james.7982"}], details:["Survival Mode challenges players to keep the ball in play while its speed increases.","Snap the paddle between five lanes using keyboard controls; the interface also supports touch interaction.","Enter a player name and compete for a place on the locally saved leaderboard.","Includes a retro CRT-inspired presentation, attract screen, and a timed cheat-mode easter egg."], tech:"HTML · CSS · JavaScript · Canvas · Browser localStorage"}
+    ];
+    const projectGrid = document.querySelector("#project-grid");
+    const tagFilter = document.querySelector("#project-filter");
+    const allTags = [...new Set(projects.flatMap((project) => project.tags))].sort();
+    allTags.forEach((tag) => tagFilter.add(new Option(tag, tag)));
+    // Rebuild visible project cards from the current search and selected tag.
+    function renderProjects() {
+      const query = document.querySelector("#project-search").value.trim().toLowerCase();
+      const tag = tagFilter.value;
+      const matches = projects.filter((project) => (tag === "all" || project.tags.includes(tag)) && `${project.name} ${project.description} ${project.tags.join(" ")}`.toLowerCase().includes(query));
+      projectGrid.innerHTML = matches.length ? matches.map((project) => `<article class="project-card ${project.featured ? "featured" : ""}"><div class="project-media">${project.media ? (project.media.match(/\.mp4$|\.webm$|\.mov$/i) ? `<video controls src="${project.media}"></video>` : `<img src="${project.media}" alt="${project.name} project preview">`) : "Add project image or video in assets/portfolio"}</div><div class="project-copy"><h3>${project.name}</h3><p>${project.description}</p><ul class="project-tags">${project.tags.map((item) => `<li>${item}</li>`).join("")}</ul>${project.repo ? `<a class="project-repo" href="${project.repo}" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>` : ""}<details class="project-details"><summary>Project details &amp; team</summary>${project.team ? `<h4>Team</h4><ul class="project-team">${project.team.map((member) => `<li>${member.url ? `<a href="${member.url}" target="_blank" rel="noopener noreferrer">${member.name}</a>` : member.name}</li>`).join("")}</ul>` : ""}${project.details ? `<ul>${project.details.map((detail) => `<li>${detail}</li>`).join("")}</ul><p class="project-tech"><strong>Built with:</strong> ${project.tech}</p>` : `<p>More project information will be added here.</p>`}</details></div></article>`).join("") : `<p class="project-empty">No projects match your search.</p>`;
+    }
+    document.querySelector("#project-search").addEventListener("input", renderProjects);
+    tagFilter.addEventListener("change", renderProjects);
+    renderProjects();
+    document.querySelectorAll(".print-button").forEach((button) => button.addEventListener("click", () => window.print()));
+    const printDate = new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date());
+    document.querySelectorAll(".print-date time").forEach((date) => { date.dateTime = new Date().toISOString().slice(0, 10); date.textContent = printDate; });
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ageToday = new Date();
+    let age = ageToday.getFullYear() - 2005;
+    if (ageToday.getMonth() < 3 || (ageToday.getMonth() === 3 && ageToday.getDate() < 25)) age--;
+    document.querySelector("#age-value").textContent = String(age);
+    document.querySelector("#cv-age").textContent = String(age);
+    document.querySelector("#cert-count").textContent = String(document.querySelectorAll(".cert-item").length);
+
+    let index = 0;
+    let buryTimer = 0;
+    let wheelLockedUntil = 0;
+    let edgeDirection = 0;
+    let edgeIntent = 0;
+
+    document.addEventListener("wheel", (event) => {
+      const active = cards[index].querySelector(".card-scroll");
+      if (!active || Math.abs(event.deltaY) < 10) return;
+      const atBottom = active.scrollTop + active.clientHeight >= active.scrollHeight - 3;
+      const atTop = active.scrollTop <= 1;
+      const advance = event.deltaY > 0 && atBottom && index < cards.length - 1;
+      const retreat = event.deltaY < 0 && atTop && index > 0;
+      const direction = advance ? 1 : retreat ? -1 : 0;
+      if (!direction) {
+        edgeDirection = 0;
+        edgeIntent = 0;
+        return;
+      }
+      if (direction !== edgeDirection) {
+        edgeDirection = direction;
+        edgeIntent = 0;
+      }
+      edgeIntent += Math.abs(event.deltaY);
+      if (edgeIntent >= 180 && performance.now() >= wheelLockedUntil) {
+        event.preventDefault();
+        wheelLockedUntil = performance.now() + 1300;
+        edgeDirection = 0;
+        edgeIntent = 0;
+        go(index + direction);
+      }
+    }, { passive: false });
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      for (const { layer, card } of gelLayers) {
+        if (!card.classList.contains("is-current")) continue;
+        const bounds = layer.getBoundingClientRect();
+        const x = event.clientX - bounds.left;
+        const y = event.clientY - bounds.top;
+        layer.style.setProperty("--gel-x", `${x}px`);
+        layer.style.setProperty("--gel-y", `${y}px`);
+        card.classList.add("gel-active");
+      }
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => {
+      document.querySelector(".card.is-current")?.classList.remove("gel-active");
+    });
+
+    // Section navigation supports buttons, browser history, keyboard, and boundary scrolling.
+    function readHash() {
+      const found = names.indexOf(location.hash.replace("#", ""));
+      return found < 0 ? 0 : found;
+    }
+
+    function apply(next, prev) {
+      const forward = next > prev;
+      const motion = !reduce && !document.body.classList.contains("preload");
+      document.body.dataset.dock = next === 0 ? "bottom" : "top";
+      document.body.dataset.section = names[next];
+      track.style.setProperty("--i", String(next));
+
+      buttons.forEach((button, i) => {
+        if (i === next) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+
+      dock.style.transitionDelay = "";
+      gel.style.transitionDelay = "";
+      copy.style.transitionDelay = "";
+
+      cards.forEach((card, i) => {
+        card.style.transitionDelay = "";
+        card.style.setProperty("--reveal", "0.12s");
+        card.classList.remove("is-current", "is-under", "is-ahead", "is-buried", "is-skip");
+        if (i === next) card.classList.add("is-current");
+        else if (i === prev && forward) card.classList.add("is-under");
+        else if (i === prev) card.classList.add("is-ahead");
+        else if (i < next) card.classList.add("is-buried");
+        else if (!forward) card.classList.add("is-skip");
+        else card.classList.add("is-ahead");
+
+        const active = i === next;
+        card.inert = !active;
+        card.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+
+      if (motion && forward && prev === 0) {
+        cards[next].style.transitionDelay = "0.5s";
+        cards[next].style.setProperty("--reveal", "0.68s");
+      }
+
+      if (motion && !forward && next === 0) {
+        dock.style.transitionDelay = "0.62s";
+        gel.style.transitionDelay = "0.62s";
+        copy.style.transitionDelay = "0.98s";
+      }
+
+      const scroller = cards[next].querySelector(".card-scroll");
+      if (scroller) scroller.scrollTop = 0;
+
+      clearTimeout(buryTimer);
+      buryTimer = setTimeout(() => {
+        if (index !== next) return;
+        cards.forEach((card, i) => {
+          if (i < next && card.classList.contains("is-buried")) {
+            card.classList.remove("is-buried");
+            card.classList.add("is-under");
+          }
+          if (card.classList.contains("is-skip")) {
+            card.classList.remove("is-skip");
+            card.classList.add("is-ahead");
+          }
+        });
+      }, motion ? 1500 : 0);
+    }
+
+    function go(next) {
+      if (next === index || next < 0 || next > 3) return;
+      const prev = index;
+      index = next;
+      history.pushState({ index: next }, "", "#" + names[next]);
+      apply(next, prev);
+    }
+
+    document.querySelector(".intro-link").addEventListener("click", (event) => {
+      event.preventDefault();
+      go(1);
+    });
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => go(Number(button.dataset.index)));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        go(Math.min(3, index + 1));
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        go(Math.max(0, index - 1));
+      }
+    });
+
+    window.addEventListener("popstate", () => {
+      const next = readHash();
+      if (next === index) return;
+      const prev = index;
+      index = next;
+      apply(next, prev);
+    });
+
+    const start = readHash();
+    if (start !== 0) {
+      index = start;
+      apply(start, 0);
+    }
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => document.body.classList.remove("preload"));
+    });
+  </script>
+</body>
+</html>
+
+
+
+
